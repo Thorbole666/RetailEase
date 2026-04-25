@@ -1,0 +1,83 @@
+{% extends 'store/base.html' %}
+
+{% block content %}
+
+<div class="text-center mb-5">
+    <h2 class="fw-bold">Welcome to RetailEase</h2>
+    <p class="text-muted">Manage your retail business efficiently</p>
+</div>
+
+<!-- STAT CARDS -->
+<div class="row g-4 mb-5">
+
+    <div class="col-md-3">
+        <div class="card shadow-sm text-center p-3">
+            <h6>Total Sales</h6>
+            <h4 class="fw-bold text-success">₹ {{ total_sales }}</h4>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card shadow-sm text-center p-3">
+            <h6>Total Orders</h6>
+            <h4 class="fw-bold">{{ total_orders }}</h4>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card shadow-sm text-center p-3">
+            <h6>Customers</h6>
+            <h4 class="fw-bold">{{ total_customers }}</h4>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card shadow-sm text-center p-3">
+            <h6>Products</h6>
+            <h4 class="fw-bold">{{ total_products }}</h4>
+        </div>
+    </div>
+
+</div>
+
+<!-- RECENT ORDERS -->
+<div class="card shadow-sm">
+    <div class="card-body">
+
+        <h5 class="mb-3">Recent Orders</h5>
+
+        <table class="table table-hover align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>Order ID</th>
+                    <th>Customer</th>
+                    <th>Date</th>
+                    <th>Total Price</th>
+                    <th>View</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for order in recent_orders %}
+                <tr>
+                    <td>#{{ order.id }}</td>
+                    <td>{{ order.customer.name }}</td>
+                    <td>{{ order.date|date:"M d, Y" }}</td>
+                    <td>₹{{ order.total_amount }}</td>
+
+                    <td>
+                        <a href="{% url 'order_detail' order.id %}" 
+                           class="btn btn-sm btn-primary">
+                           View
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+
+    </div>
+</div>
+
+{% endblock %}

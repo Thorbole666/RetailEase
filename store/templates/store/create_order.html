@@ -1,0 +1,67 @@
+{% extends 'store/base.html' %}
+
+{% block content %}
+
+<div class="container">
+
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+
+            <div class="card shadow-lg">
+                
+                <div class="card-header bg-primary text-white">
+                    <h4>Create Order</h4>
+                </div>
+
+                <div class="card-body">
+
+                    <form method="POST">
+                        {% csrf_token %}
+
+                        <!-- Customer -->
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">Customer</label>
+                             {{ order_form.customer }} <br>
+                            <a href="{% url 'add_customer' %}" class="btn btn-primary">add customer</a>
+                        {% if order_form.customer.errors %}
+                        <div class="text-danger">
+                        {{ form.customer.errors }}
+                        </div>
+                        {% endif %}
+                        </div>
+                        <hr>
+
+                        <h5 class="mb-3">Add Products</h5>
+
+                        {{ formset.management_form }}
+
+                        {% for form in formset %}
+                        <div class="border rounded p-3 mb-3 bg-light">
+                            {{ form.id }}
+                            <div class="row">
+
+                                <div class="col-md-6">
+                                    <label class="form-label">Product</label>
+                                    {{ form.product }}
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label">Quantity</label>
+                                    {{ form.quantity }}
+                                </div>
+                            </div>
+
+                        </div>
+                        {% endfor %}
+                        <div class="d-flex gap-3 justify-content-center mt-4">
+                            <button type="submit" class="btn btn-success">Place Order</button>
+                            <a href="{% url 'order_list' %}" class="btn btn-secondary">Back to Order List</a>
+                            <a href="{% url 'order_list' %}" class="btn btn-danger">Cancel Order</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

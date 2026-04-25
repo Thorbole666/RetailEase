@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+
+        @page {
+            size: A4;
+            margin: 30px;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            color: #1e293b;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: auto;
+        }
+
+        /* HEADER */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            font-size: 26px;
+            font-weight: bold;
+        }
+
+        .invoice-meta {
+            text-align: right;
+        }
+
+        .invoice-meta h2 {
+            margin: 0;
+        }
+
+        .badge {
+            background: #22c55e;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            display: inline-block;
+            margin-top: 5px;
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid #e2e8f0;
+            margin: 20px 0;
+        }
+
+        /* INFO */
+        .info {
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+        }
+
+        .info p {
+            margin: 4px 0;
+        }
+
+        /* TABLE */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th {
+            text-align: left;
+            background: #f8fafc;
+            padding: 10px;
+            font-size: 14px;
+        }
+
+        td {
+            padding: 10px;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 14px;
+        }
+
+        /* SUMMARY */
+        .summary {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 20px;
+        }
+
+        .summary-box {
+            width: 300px;
+        }
+
+        .summary-box p {
+            display: flex;
+            justify-content: space-between;
+            margin: 6px 0;
+        }
+
+        .total {
+            font-weight: bold;
+            font-size: 18px;
+            border-top: 2px solid #000;
+            padding-top: 10px;
+        }
+
+        /* FOOTER */
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            font-size: 13px;
+            color: #64748b;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+    <div class="header">
+        <div class="brand">RetailEase</div>
+
+        <div class="invoice-meta">
+            <h2>Invoice</h2>
+            <p>#ORD{{ order.id|stringformat:"03d" }}</p>
+            <span class="badge">Paid</span>
+        </div>
+    </div>
+
+    <hr>
+
+    <!-- INFO -->
+    <div class="info">
+        <div>
+            <p><strong>Customer:</strong> {{ order.customer.name }}</p>
+            <p><strong>Phone:</strong> {{ order.customer.phone }}</p>
+        </div>
+
+        <div>
+            <p><strong>Date:</strong> {{ order.date }}</p>
+            <p><strong>Order ID:</strong> {{ order.id }}</p>
+        </div>
+    </div>
+
+    <!-- TABLE -->
+    <table>
+        <tr>
+            <th>Product</th>
+            <th>Qty</th>
+            <th>Price</th>
+            <th>Total</th>
+        </tr>
+
+        {% for item in order.items.all %}
+        <tr>
+            <td>{{ item.product.name }}</td>
+            <td>{{ item.quantity }}</td>
+            <td>₹{{ item.price }}</td>
+            <td>₹{{ item.get_total }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <!-- SUMMARY -->
+    <div class="summary">
+        <div class="summary-box">
+            <p><span>Subtotal</span> <span>₹{{ order.total_amount }}</span></p>
+            <p><span>Tax</span> <span>₹0</span></p>
+            <p class="total">
+                <span>Total</span>
+                <span>₹{{ order.total_amount }}</span>
+            </p>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+        Thank you for your business • RetailEase
+    </div>
+</div>
+
+</body>
+</html>

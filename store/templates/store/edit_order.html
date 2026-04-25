@@ -1,0 +1,36 @@
+{% extends 'store/base.html' %}
+
+{% block content %}
+
+<h2>Edit Order #{{form.instance.id}}</h2>
+
+<form method="post">
+    {% csrf_token %}
+    
+    <div class="mb-3">
+        {{ form.as_p }}
+    </div>
+
+    <h4>Items</h4>
+    {{ formset.management_form }}
+
+    {% for form in formset %}
+        <div class="card mb-3 p-3">
+            {{ form.as_p }}
+        </div>
+    {% endfor %}
+
+    <div class="d-flex justify-content-between mt-4">
+
+    <a href="{% url 'order_detail' form.instance.id %}" 
+       class="btn btn-secondary">
+        ← Back to Order Details
+    </a>
+
+    <button type="submit" class="btn btn-success">
+        Update Order
+    </button>
+</div>
+</form>
+
+{% endblock %}
